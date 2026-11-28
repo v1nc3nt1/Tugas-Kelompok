@@ -493,9 +493,56 @@ main {
   overflow: hidden;
   color: white;
   text-align: left;
-  background-size: cover;
   box-shadow: inset 0 -70px 40px -40px rgba(0, 0, 0, 0.55);
-  transition: 0.2s;
+  transition: transform 0.2s, filter 0.2s;
+  background: #1a2740;
+}
+
+/* Layer background yang bisa dianimasikan */
+.route-bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  z-index: 0;
+  transition: none;
+}
+
+/* Gradient gelap di bawah agar teks terbaca */
+.route-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.68), transparent 60%);
+}
+
+/* Teks & icon tetap di atas background */
+.route b,
+.route .route-label,
+.route::after {
+  position: relative;
+  z-index: 1;
+}
+
+/* Animasi: foto baru masuk dari kanan */
+@keyframes slideInRight {
+  from { transform: translateX(100%); }
+  to   { transform: translateX(0); }
+}
+
+/* Animasi: foto lama keluar ke kiri */
+@keyframes slideOutLeft {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-100%); }
+}
+
+.route-bg.slide-in {
+  animation: slideInRight 0.55s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.route-bg.slide-out {
+  animation: slideOutLeft 0.55s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  pointer-events: none;
 }
 
 .route b {
@@ -526,25 +573,6 @@ main {
   filter: brightness(1.06);
 }
 
-.r1 {
-  background-image: linear-gradient(to top, rgba(0, 0, 0, 0.68), transparent 60%), url('images/jakarta.jpg');
-  background-position: center;
-}
-
-.r2 {
-  background-image: linear-gradient(to top, rgba(0, 0, 0, 0.68), transparent 60%), url('images/denpasar.jpg');
-  background-position: center;
-}
-
-.r3 {
-  background-image: linear-gradient(to top, rgba(0, 0, 0, 0.68), transparent 60%), url('images/surabaya.jpg');
-  background-position: center;
-}
-
-.r4 {
-  background-image: linear-gradient(to top, rgba(0, 0, 0, 0.68), transparent 60%), url('images/yogyakarta.jpg');
-  background-position: center;
-}
 
 /* PROMO CARD */
 

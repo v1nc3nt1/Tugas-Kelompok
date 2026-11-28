@@ -13,6 +13,16 @@ const CITY = {
     UPG: "Makassar"
 };
 
+// Peta kode kota → file foto
+const CITY_IMG = {
+    CGK: "img/jakarta.jpg",
+    DPS: "img/bali.jpg",
+    SUB: "img/surabaya.jpg",
+    YIA: "img/yogyakarta.jpg",
+    KNO: "img/medan.jpg",
+    UPG: "img/makkasar.jpg"
+};
+
 const FACTOR = {
     CGK: 1,
     DPS: 1,
@@ -54,6 +64,58 @@ const AIRLINES = [
         logo: "img/batik.png"
     }
 ];
+
+// ==========================================
+// ROUTE CARD SLIDE ANIMATION
+// ==========================================
+
+/**
+ * Set foto awal card tanpa animasi (saat halaman load)
+ */
+function initRouteCard(card) {
+    const fromCode = card.dataset.from;
+    const bg = card.querySelector(".route-bg");
+
+    if (bg && CITY_IMG[fromCode]) {
+        bg.style.backgroundImage = `url('${CITY_IMG[fromCode]}')`;
+    }
+}
+
+/**
+ * Animasi slide: foto lama (from) geser keluar ke kiri,
+ * foto baru (to) masuk dari kanan, lalu update state card.
+ */
+function slideRouteCard(card, toCode) {
+    const bg = card.querySelector(".route-bg");
+    if (!bg || !CITY_IMG[toCode]) return;
+
+    const currentImg = bg.style.backgroundImage;
+    const nextImg    = `url('${CITY_IMG[toCode]}')`;
+
+    // Jika foto sama, tidak perlu animasi
+    if (currentImg === nextImg) return;
+
+    // Buat layer sementara untuk foto lama (slide keluar ke kiri)
+    const oldLayer = document.createElement("span");
+    oldLayer.className = "route-bg slide-out";
+    oldLayer.style.backgroundImage = currentImg;
+    card.insertBefore(oldLayer, bg);
+
+    // Foto baru masuk dari kanan
+    bg.style.backgroundImage = nextImg;
+    bg.classList.remove("slide-in");
+    // Trigger reflow agar animasi restart
+    void bg.offsetWidth;
+    bg.classList.add("slide-in");
+
+    // Hapus layer lama setelah animasi selesai
+    oldLayer.addEventListener("animationend", () => {
+        oldLayer.remove();
+        bg.classList.remove("slide-in");
+        // Update data-from agar slide berikutnya pakai foto yang benar
+        card.dataset.from = toCode;
+    }, { once: true });
+}
 
 // ==========================================
 // HELPER FUNCTIONS
@@ -198,6 +260,9 @@ function setup() {
     $("#ret").value = addDays(5);
 
     renderDeals();
+
+    // Inisialisasi foto awal tiap route card
+    $$(".route").forEach(initRouteCard);
 }
 
 // ==========================================
@@ -734,8 +799,14 @@ document.addEventListener("click", event => {
 
     if (route) {
 
-        $("#from").value = "CGK";
-        $("#to").value = route.dataset.to;
+        const fromCode = route.dataset.from || "CGK";
+        const toCode   = route.dataset.to;
+
+        // Animasi slide foto: from → to
+        slideRouteCard(route, toCode);
+
+        $("#from").value = fromCode;
+        $("#to").value   = toCode;
 
         searchFlights();
 
