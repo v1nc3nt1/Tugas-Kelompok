@@ -6,6 +6,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="SkyFly - Book affordable flight tickets and explore the world.">
     <title>SkyFly - Book Flights</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="layout.css">
     <script src="auth.js"></script>
 </head>
@@ -57,7 +60,6 @@
 
         <div class="bali">
             <span>Discover<br>Bali</span>
-            <span class="bali-arrow">→</span>
         </div>
     </aside>
 
@@ -134,32 +136,27 @@
             <div class="routes-wrap">
                 <div class="head">
                     <h2>Popular Routes</h2>
-                    <a href="#deals">See all →</a>
                 </div>
 
                 <div class="routes">
                     <button class="route" data-from="CGK" data-to="DPS">
                         <span class="route-bg"></span>
                         <b>Jakarta → Bali</b>
-                        <span class="route-label">From Rp 1.2M</span>
                     </button>
 
                     <button class="route" data-from="CGK" data-to="SUB">
                         <span class="route-bg"></span>
                         <b>Jakarta → Surabaya</b>
-                        <span class="route-label">From Rp 850K</span>
                     </button>
 
                     <button class="route" data-from="CGK" data-to="YIA">
                         <span class="route-bg"></span>
                         <b>Jakarta → Yogyakarta</b>
-                        <span class="route-label">From Rp 720K</span>
                     </button>
 
                     <button class="route" data-from="KNO" data-to="UPG">
                         <span class="route-bg"></span>
                         <b>Medan → Makassar</b>
-                        <span class="route-label">From Rp 1.5M</span>
                     </button>
                 </div>
             </div>
@@ -167,14 +164,11 @@
             <aside class="fly">
                 <h2>Fly Easy<br>with SkyFly</h2>
                 <p>Fast booking,<br>secure payment,<br>and great support.</p>
-                <a href="#deals" class="pill white">Learn More →</a>
-                <span class="bag">🧳</span>
             </aside>
 
             <div class="deals-wrap" id="deals">
                 <div class="head">
                     <h2>Best Deals</h2>
-                    <a href="#deals">See all →</a>
                 </div>
                 <div id="deal-list"></div>
             </div>

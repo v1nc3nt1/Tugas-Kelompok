@@ -192,7 +192,7 @@ main {
     serif;
   background:
     linear-gradient(to top, rgba(0, 0, 0, 0.65), transparent 62%),
-    url('images/bali.jpg') center/cover,
+    url('img/tobali.jpg') center/cover,
     linear-gradient(135deg, #3d8f6b, #9ccf9b);
 }
 
@@ -553,21 +553,6 @@ main {
   font-size: 13px;
 }
 
-.route::after {
-  content: '→';
-  position: absolute;
-  right: 12px;
-  bottom: 12px;
-  width: 28px;
-  height: 28px;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  color: white;
-  background: rgba(255, 255, 255, 0.35);
-  font-size: 18px;
-}
-
 .route:hover {
   transform: translateY(-3px);
   filter: brightness(1.06);
@@ -585,7 +570,8 @@ main {
   border-radius: 18px;
   overflow: hidden;
   background:
-    url('images/travel-bag.png') right bottom/auto 88% no-repeat,
+    linear-gradient(90deg, rgba(234, 240, 255, 0.95) 0%, rgba(234, 240, 255, 0.8) 45%, transparent 72%),
+    url('img/pramugari.png') right -12px bottom/auto 90% no-repeat,
     linear-gradient(135deg, #eaf0ff, #cbd9ff);
 }
 
@@ -602,21 +588,15 @@ main {
   z-index: 1;
   max-width: 125px;
   margin: 0 0 18px;
-  color: #405071;
+  color: #1e2d4d;
   font-size: 13px;
+  font-weight: 500;
   line-height: 1.45;
 }
 
 .fly .pill {
   position: relative;
   z-index: 1;
-}
-
-.bag {
-  position: absolute;
-  right: 14px;
-  bottom: 6px;
-  font-size: 80px;
 }
 
 /* FLIGHT DEALS */
@@ -673,8 +653,11 @@ main {
 
 .price {
   color: #0759ed;
+  font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
   font-size: 20px;
-  font-weight: 800;
+  font-weight: 700;
+  letter-spacing: -0.4px;
+  font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
 

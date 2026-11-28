@@ -123,11 +123,10 @@ function initPopularRoutes() {
     }
 
     $$(".route").forEach((card, i) => {
-        const [from, to, price] = pool[i % pool.length];
+        const [from, to] = pool[i % pool.length];
         card.dataset.from = from;
         card.dataset.to = to;
         card.querySelector("b").textContent = `${CITY[from][0]} → ${CITY[to][0]}`;
-        card.querySelector(".route-label").textContent = `From Rp ${price}`;
 
         const bg = card.querySelector(".route-bg");
         if (bg) bg.style.backgroundImage = `url('${CITY[from][2]}')`;
