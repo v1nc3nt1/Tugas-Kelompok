@@ -288,7 +288,7 @@ const NAV = {
     booking: openBookings,
     home: () => window.scrollTo({ top: 0, behavior: "smooth" }),
     checkin: () => toast("Check-in feature coming soon!"),
-    help: () => toast("SkyFly Help Center coming soon!"),
+    help: () => (window.location.href = "help_page.html"),
     hotels: () => toast("Hotel booking coming soon!"),
     explore: () => toast("Explore destinations coming soon!"),
     // Profil butuh akun: pengunjung yang belum login diarahkan ke halaman login

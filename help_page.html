@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Pusat Bantuan SkyFly - Temukan panduan e-tiket, refund, ubah jadwal, check-in online, bagasi, dan layanan pelanggan 24/7.">
+    <title>Pusat Bantuan | SkyFly</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="layout.css">
+    <link rel="stylesheet" href="help_page.css">
+    <script src="auth.js"></script>
+</head>
+<body>
+<div class="app">
+
+    <aside class="side">
+        <div class="logo">
+            <svg class="i plane" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M2 14l20-9-6 16-4-6-6-1z"/>
+            </svg>
+            SkyFly
+        </div>
+
+        <nav aria-label="Navigasi utama">
+            <a href="index.html">
+                <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/></svg>
+                Home
+            </a>
+            <a href="index.html?page=booking">
+                <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M9 5v14"/></svg>
+                My Booking
+            </a>
+            <a href="index.html?page=checkin">
+                <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg>
+                Check-in
+            </a>
+            <a href="profil.html">
+                <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>
+                Profile
+            </a>
+            <a href="help_page.html" class="on" aria-current="page">
+                <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17h.01"/></svg>
+                Help
+            </a>
+            <a href="#" id="hlpLogout" hidden>
+                <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>
+                Logout
+            </a>
+        </nav>
+
+        <div class="promo">
+            <div class="promo-icon" aria-hidden="true">✈</div>
+            <h3>Travel More,<br>Pay Less!</h3>
+            <p>Get exclusive deals only here.</p>
+            <a href="index.html#deals" class="pill">Explore Deals →</a>
+        </div>
+
+        <div class="bali">
+            <span>Discover<br>Bali</span>
+            <span class="bali-arrow" aria-hidden="true">→</span>
+        </div>
+    </aside>
+
+    <main>
+        <div class="hlp-page">
+
+            <!-- HERO & PENCARIAN -->
+            <header class="hlp-hero">
+                <div class="hlp-topbar">
+                    <nav class="hlp-breadcrumb" aria-label="Breadcrumb">
+                        <a href="index.html">Beranda</a>
+                        <span aria-hidden="true">/</span>
+                        <span>Pusat Bantuan</span>
+                    </nav>
+                    <div class="user">
+                        <a href="LoginPageSkyfly.html" class="signin" id="hlpSignin">Sign In</a>
+                        <a href="profil.html" class="user-chip" id="hlpUserChip" hidden>
+                            <span class="avatar" id="hlpAvatar">U</span>
+                            <span id="hlpUserName"></span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="hlp-hero-body">
+                    <span class="hlp-eyebrow">SkyFly Customer Care 24/7</span>
+                    <h1>Ada yang bisa kami bantu untuk perjalanan Anda?</h1>
+                    <p>Cari panduan e-tiket, refund, ubah jadwal, check-in online, hingga kebijakan bagasi maskapai mitra SkyFly.</p>
+
+                    <form class="hlp-search" id="hlpSearchForm" role="search">
+                        <span class="hlp-search-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="11" cy="11" r="8"/>
+                                <path d="m21 21-4.3-4.3"/>
+                            </svg>
+                        </span>
+                        <input
+                            type="search"
+                            id="hlpSearchInput"
+                            placeholder="Cari kendala Anda (contoh: refund, salah nama, bagasi, check-in)..."
+                            aria-label="Cari topik bantuan"
+                            autocomplete="off"
+                        >
+                        <button type="button" class="hlp-clear-btn" id="hlpClearSearch" aria-label="Hapus pencarian" hidden>×</button>
+                        <button type="submit" class="hlp-search-btn">Cari</button>
+                    </form>
+
+                    <div class="hlp-chips" aria-label="Topik populer">
+                        <span>Populer:</span>
+                        <button type="button" class="hlp-chip" data-query="e-tiket">E-Tiket</button>
+                        <button type="button" class="hlp-chip" data-query="refund">Refund</button>
+                        <button type="button" class="hlp-chip" data-query="ubah jadwal">Reschedule</button>
+                        <button type="button" class="hlp-chip" data-query="check-in">Check-in Online</button>
+                        <button type="button" class="hlp-chip" data-query="bagasi">Bagasi Kabin</button>
+                        <button type="button" class="hlp-chip" data-query="pembayaran">Pembayaran</button>
+                    </div>
+                </div>
+            </header>
+
+            <!-- STATUS OPERASIONAL -->
+            <section class="hlp-status-bar" aria-label="Status layanan">
+                <div class="hlp-status-item">
+                    <span class="hlp-dot ok" aria-hidden="true"></span>
+                    <span><strong>Sistem Pemesanan &amp; E-Tiket:</strong> Berjalan Normal</span>
+                </div>
+                <div class="hlp-status-item">
+                    <span class="hlp-dot info" aria-hidden="true"></span>
+                    <span><strong>Rata-rata Respon Live Support:</strong> &lt; 2 menit</span>
+                </div>
+                <div class="hlp-status-item">
+                    <button type="button" class="hlp-status-action" id="hlpOpenLookupTop">
+                        Lacak Kode Booking →
+                    </button>
+                </div>
+            </section>
+
+            <!-- LAYANAN MANDIRI CEPAT -->
+            <section class="hlp-section" aria-labelledby="hlpQuickTitle">
+                <div class="hlp-section-head">
+                    <div>
+                        <h2 id="hlpQuickTitle">Aksi Cepat &amp; Layanan Mandiri</h2>
+                        <p>Selesaikan kebutuhan perjalanan Anda lebih cepat tanpa harus menunggu antrean.</p>
+                    </div>
+                </div>
+
+                <div class="hlp-quick-grid">
+                    <button type="button" class="hlp-quick-card" data-action="lookup">
+                        <span class="hlp-q-icon blue" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="3" y="5" width="18" height="14" rx="2"/>
+                                <path d="M9 5v14M13 10h4M13 14h3"/>
+                            </svg>
+                        </span>
+                        <strong>Lacak Kode Booking</strong>
+                        <span>Cek status e-tiket dan detail penerbangan tersimpan Anda.</span>
+                    </button>
+
+                    <button type="button" class="hlp-quick-card" data-action="filter" data-cat="refund" data-q="refund">
+                        <span class="hlp-q-icon coral" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/>
+                                <path d="M3 3v5h5"/>
+                                <path d="M12 7v5l3 2"/>
+                            </svg>
+                        </span>
+                        <strong>Refund &amp; Pembatalan</strong>
+                        <span>Panduan syarat pembatalan dan estimasi pengembalian dana.</span>
+                    </button>
+
+                    <button type="button" class="hlp-quick-card" data-action="filter" data-cat="refund" data-q="ubah jadwal">
+                        <span class="hlp-q-icon cyan" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="3" y="4" width="18" height="18" rx="2"/>
+                                <path d="M16 2v4M8 2v4M3 10h18M9 16l2 2 4-4"/>
+                            </svg>
+                        </span>
+                        <strong>Ubah Jadwal (Reschedule)</strong>
+                        <span>Ketentuan perubahan tanggal, jam terbang, dan selisih tarif.</span>
+                    </button>
+
+                    <button type="button" class="hlp-quick-card" data-action="jump" data-target="#hlpAirlines">
+                        <span class="hlp-q-icon indigo" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M22 2 11 13"/>
+                                <path d="m22 2-7 20-4-9-9-4Z"/>
+                            </svg>
+                        </span>
+                        <strong>Check-in &amp; Bagasi Maskapai</strong>
+                        <span>Jadwal buka check-in online dan jatah bagasi tiap maskapai.</span>
+                    </button>
+
+                    <button type="button" class="hlp-quick-card" data-action="filter" data-cat="payment" data-q="">
+                        <span class="hlp-q-icon emerald" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="2" y="5" width="20" height="14" rx="2"/>
+                                <path d="M2 10h20"/>
+                            </svg>
+                        </span>
+                        <strong>Kendala Pembayaran</strong>
+                        <span>Solusi transaksi tertunda, virtual account, dan verifikasi dana.</span>
+                    </button>
+
+                    <button type="button" class="hlp-quick-card" data-action="jump" data-target="#hlpContact">
+                        <span class="hlp-q-icon navy" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                            </svg>
+                        </span>
+                        <strong>Hubungi Tim Bantuan</strong>
+                        <span>Kirim tiket kendala langsung atau hubungi CS SkyFly 24/7.</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- FAQ INTERAKTIF -->
+            <section class="hlp-section" id="hlpFaqSection" aria-labelledby="hlpFaqTitle">
+                <div class="hlp-section-head hlp-faq-head">
+                    <div>
+                        <h2 id="hlpFaqTitle">Pertanyaan yang Sering Diajukan</h2>
+                        <p id="hlpSearchStatus">Menampilkan seluruh panduan bantuan SkyFly.</p>
+                    </div>
+                </div>
+
+                <div class="hlp-tabs" id="hlpCategoryTabs" role="tablist" aria-label="Kategori bantuan">
+                    <button type="button" class="hlp-tab on" role="tab" aria-selected="true" data-cat="all">Semua Topik</button>
+                    <button type="button" class="hlp-tab" role="tab" aria-selected="false" data-cat="booking">Pemesanan &amp; E-Tiket</button>
+                    <button type="button" class="hlp-tab" role="tab" aria-selected="false" data-cat="payment">Pembayaran</button>
+                    <button type="button" class="hlp-tab" role="tab" aria-selected="false" data-cat="refund">Refund &amp; Reschedule</button>
+                    <button type="button" class="hlp-tab" role="tab" aria-selected="false" data-cat="baggage">Check-in &amp; Bagasi</button>
+                    <button type="button" class="hlp-tab" role="tab" aria-selected="false" data-cat="account">Akun &amp; Dokumen</button>
+                </div>
+
+                <div class="hlp-faq-list" id="hlpFaqList"></div>
+
+                <div class="hlp-empty" id="hlpEmpty" hidden>
+                    <div class="hlp-empty-icon" aria-hidden="true">?</div>
+                    <h3>Tidak ada hasil yang cocok</h3>
+                    <p>Coba gunakan kata kunci lain yang lebih singkat, atau ajukan pertanyaan langsung kepada tim Customer Care kami.</p>
+                    <div class="hlp-empty-actions">
+                        <button type="button" class="hlp-btn ghost" id="hlpResetFilter">Reset Pencarian</button>
+                        <a href="#hlpContact" class="hlp-btn primary">Kirim Tiket Bantuan</a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- KEBIJAKAN MASKAPAI MITRA -->
+            <section class="hlp-section" id="hlpAirlines" aria-labelledby="hlpAirlinesTitle">
+                <div class="hlp-section-head">
+                    <div>
+                        <h2 id="hlpAirlinesTitle">Ringkasan Kebijakan Maskapai Mitra</h2>
+                        <p>Ketentuan bagasi, waktu check-in online, serta fleksibilitas perubahan jadwal untuk maskapai di SkyFly.</p>
+                    </div>
+                </div>
+
+                <div class="hlp-airline-grid">
+                    <article class="hlp-airline-card">
+                        <div class="hlp-airline-top">
+                            <img src="img/garuda.png" alt="Logo Garuda Indonesia">
+                            <div>
+                                <h3>Garuda Indonesia</h3>
+                                <span>Full-Service Carrier</span>
+                            </div>
+                        </div>
+                        <dl class="hlp-airline-specs">
+                            <div>
+                                <dt>Check-in Online</dt>
+                                <dd>48 jam – 2 jam sebelum berangkat</dd>
+                            </div>
+                            <div>
+                                <dt>Bagasi Kabin</dt>
+                                <dd>Maks. 7 kg (1 tas + 1 barang pribadi)</dd>
+                            </div>
+                            <div>
+                                <dt>Bagasi Tercatat</dt>
+                                <dd>Gratis 20 kg (Kelas Ekonomi domestik)</dd>
+                            </div>
+                            <div>
+                                <dt>Reschedule &amp; Refund</dt>
+                                <dd>Tersedia sesuai sub-kelas tarif &amp; biaya admin</dd>
+                            </div>
+                        </dl>
+                    </article>
+
+                    <article class="hlp-airline-card">
+                        <div class="hlp-airline-top">
+                            <img src="img/batik.png" alt="Logo Batik Air">
+                            <div>
+                                <h3>Batik Air</h3>
+                                <span>Full-Service Carrier</span>
+                            </div>
+                        </div>
+                        <dl class="hlp-airline-specs">
+                            <div>
+                                <dt>Check-in Online</dt>
+                                <dd>24 jam – 4 jam sebelum berangkat</dd>
+                            </div>
+                            <div>
+                                <dt>Bagasi Kabin</dt>
+                                <dd>Maks. 7 kg (ukuran maks. 40×30×20 cm)</dd>
+                            </div>
+                            <div>
+                                <dt>Bagasi Tercatat</dt>
+                                <dd>Gratis 20 kg untuk rute domestik</dd>
+                            </div>
+                            <div>
+                                <dt>Reschedule &amp; Refund</dt>
+                                <dd>Dapat diajukan min. 4 jam sebelum keberangkatan</dd>
+                            </div>
+                        </dl>
+                    </article>
+
+                    <article class="hlp-airline-card">
+                        <div class="hlp-airline-top">
+                            <img src="img/lion.png" alt="Logo Lion Air">
+                            <div>
+                                <h3>Lion Air</h3>
+                                <span>Low-Cost Carrier</span>
+                            </div>
+                        </div>
+                        <dl class="hlp-airline-specs">
+                            <div>
+                                <dt>Check-in Online</dt>
+                                <dd>24 jam – 4 jam sebelum berangkat</dd>
+                            </div>
+                            <div>
+                                <dt>Bagasi Kabin</dt>
+                                <dd>Maks. 7 kg (tidak termasuk tas laptop kecil)</dd>
+                            </div>
+                            <div>
+                                <dt>Bagasi Tercatat</dt>
+                                <dd>Opsional berbayar (dapat ditambah saat booking)</dd>
+                            </div>
+                            <div>
+                                <dt>Reschedule &amp; Refund</dt>
+                                <dd>Mengikuti kelas promo atau reguler maskapai</dd>
+                            </div>
+                        </dl>
+                    </article>
+                </div>
+            </section>
+
+            <!-- HUBUNGI KAMI & FORM TIKET BANTUAN -->
+            <section class="hlp-section" id="hlpContact" aria-labelledby="hlpContactTitle">
+                <div class="hlp-section-head">
+                    <div>
+                        <h2 id="hlpContactTitle">Masih Butuh Bantuan Lebih Lanjut?</h2>
+                        <p>Tim spesialis penerbangan SkyFly siap membantu Anda setiap hari selama 24 jam penuh.</p>
+                    </div>
+                </div>
+
+                <div class="hlp-contact-layout">
+                    <div class="hlp-channels">
+                        <div class="hlp-channel-card highlight">
+                            <span class="hlp-badge-live">Aktif 24/7</span>
+                            <h3>Saluran Kontak Resmi SkyFly</h3>
+                            <p>Pastikan Anda hanya menghubungi kanal resmi di bawah ini dan tidak pernah membagikan kode OTP kepada siapa pun.</p>
+
+                            <ul class="hlp-channel-list">
+                                <li>
+                                    <span class="hlp-ch-icon" aria-hidden="true">☎</span>
+                                    <div>
+                                        <strong>Call Center 24 Jam</strong>
+                                        <span>(021) 5099-8800 (Bebas Pulsa Domestik)</span>
+                                    </div>
+                                </li>
+                                <li>
+                                    <span class="hlp-ch-icon" aria-hidden="true">✉</span>
+                                    <div>
+                                        <strong>Email Dukungan</strong>
+                                        <span>support@skyfly.id (Respon &lt; 2 jam)</span>
+                                    </div>
+                                </li>
+                                <li>
+                                    <span class="hlp-ch-icon" aria-hidden="true">💬</span>
+                                    <div>
+                                        <strong>WhatsApp Resmi SkyFly</strong>
+                                        <span>+62 811-5099-880 (Terverifikasi Centang Hijau)</span>
+                                    </div>
+                                </li>
+                                <li>
+                                    <span class="hlp-ch-icon" aria-hidden="true">✈</span>
+                                    <div>
+                                        <strong>Kantor Layanan Bandara</strong>
+                                        <span>Terminal 3 Soekarno-Hatta (CGK) &amp; Ngurah Rai (DPS)</span>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="hlp-tickets-box" id="hlpTicketsBox" hidden>
+                            <div class="hlp-tickets-head">
+                                <h3>Riwayat Tiket Bantuan Anda</h3>
+                                <button type="button" class="hlp-link-btn" id="hlpClearTickets">Bersihkan</button>
+                            </div>
+                            <div id="hlpTicketsList" class="hlp-tickets-list"></div>
+                        </div>
+                    </div>
+
+                    <form class="hlp-form-card" id="hlpTicketForm" novalidate>
+                        <h3>Kirim Permintaan Bantuan</h3>
+                        <p class="hlp-form-sub">Isi detail kendala Anda. Nomor tiket pelacakan akan diterbitkan secara otomatis.</p>
+
+                        <div class="hlp-form-grid">
+                            <div class="hlp-field">
+                                <label for="hlpName">Nama Lengkap</label>
+                                <input type="text" id="hlpName" name="name" placeholder="Nama sesuai identitas" required>
+                                <small class="hlp-error"></small>
+                            </div>
+
+                            <div class="hlp-field">
+                                <label for="hlpEmail">Email Aktif</label>
+                                <input type="email" id="hlpEmail" name="email" placeholder="nama@email.com" required>
+                                <small class="hlp-error"></small>
+                            </div>
+
+                            <div class="hlp-field">
+                                <label for="hlpBookingCode">Kode Booking <span class="hlp-opt">(Opsional)</span></label>
+                                <input type="text" id="hlpBookingCode" name="bookingCode" maxlength="10" placeholder="Contoh: AB12CD">
+                                <small class="hlp-error"></small>
+                            </div>
+
+                            <div class="hlp-field">
+                                <label for="hlpCategory">Kategori Kendala</label>
+                                <select id="hlpCategory" name="category" required>
+                                    <option value="">Pilih kategori</option>
+                                    <option value="E-Tiket & Pemesanan">E-Tiket &amp; Pemesanan</option>
+                                    <option value="Pembayaran">Kendala Pembayaran</option>
+                                    <option value="Refund & Pembatalan">Refund &amp; Pembatalan</option>
+                                    <option value="Ubah Jadwal (Reschedule)">Ubah Jadwal (Reschedule)</option>
+                                    <option value="Check-in & Bagasi">Check-in &amp; Bagasi</option>
+                                    <option value="Koreksi Data Penumpang">Koreksi Data Penumpang</option>
+                                    <option value="Akun & Keamanan">Akun &amp; Keamanan</option>
+                                </select>
+                                <small class="hlp-error"></small>
+                            </div>
+
+                            <div class="hlp-field hlp-full">
+                                <label for="hlpSubject">Subjek Singkat</label>
+                                <input type="text" id="hlpSubject" name="subject" placeholder="Contoh: E-tiket Jakarta–Bali belum masuk ke email" required>
+                                <small class="hlp-error"></small>
+                            </div>
+
+                            <div class="hlp-field hlp-full">
+                                <div class="hlp-label-row">
+                                    <label for="hlpMessage">Detail Kendala</label>
+                                    <span id="hlpCharCount" class="hlp-char">0/500</span>
+                                </div>
+                                <textarea id="hlpMessage" name="message" rows="4" maxlength="500" placeholder="Jelaskan kronologi kendala, tanggal penerbangan, atau nomor transaksi Anda..." required></textarea>
+                                <small class="hlp-error"></small>
+                            </div>
+                        </div>
+
+                        <div class="hlp-form-actions">
+                            <span class="hlp-privacy-note">Data Anda dilindungi sesuai kebijakan privasi SkyFly.</span>
+                            <button type="submit" class="hlp-btn primary">Kirim Tiket Bantuan →</button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+</div>
+
+<!-- MODAL LACAK KODE BOOKING -->
+<dialog id="hlpDlg" class="hlp-dialog" aria-labelledby="hlpDlgTitle">
+    <div class="hlp-dlg-head">
+        <h2 id="hlpDlgTitle">Lacak Status Pemesanan</h2>
+        <button type="button" class="hlp-dlg-close" data-close-dlg aria-label="Tutup dialog">×</button>
+    </div>
+    <p class="hlp-dlg-desc">Masukkan kode booking 6 karakter untuk memeriksa status e-tiket yang tersimpan di perangkat ini.</p>
+
+    <form id="hlpLookupForm" class="hlp-lookup-form">
+        <input type="text" id="hlpLookupCode" maxlength="10" placeholder="Masukkan kode booking (misal: K8P2M9)" required>
+        <button type="submit" class="hlp-btn primary">Lacak</button>
+    </form>
+
+    <div id="hlpLookupResult" class="hlp-lookup-result"></div>
+    <div id="hlpSavedBookings" class="hlp-saved-bookings"></div>
+</dialog>
+
+<div id="hlpToast" class="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="help_page.js"></script>
+</body>
+</html>
