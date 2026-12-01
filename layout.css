@@ -209,15 +209,13 @@ main {
 
 /* HERO */
 
-/* HERO */
-
 .hero {
   position: relative;
   min-height: 380px;
   padding: 24px 54px 86px;
   overflow: hidden;
   color: white;
-  background: linear-gradient(90deg, rgba(26, 67, 142, 0.48), rgba(31, 70, 139, 0.06) 70%), linear-gradient(130deg, #426ebc, #a8bce9 62%, #e7b8bd);
+  background: #0c1528;
 }
 
 /* VIDEO BACKGROUND */
