@@ -10,9 +10,9 @@ const CITY = { // kode: [nama, faktor harga, foto]
 };
 
 const AIRLINES = [
-    { name: "Garuda Indonesia", tag: "The Airline of Indonesia", dep: 480, mins: 135, price: 1235000, logo: "img/garuda.png" },
-    { name: "Lion Air", tag: "We make people fly", dep: 570, mins: 140, price: 1150000, logo: "img/lion.png" },
-    { name: "Batik Air", tag: "Fly with Style", dep: 680, mins: 145, price: 1180000, logo: "img/batik.png" }
+    { key: "garuda", fn: "GA", name: "Garuda Indonesia", tag: "The Airline of Indonesia", dep: 480, mins: 135, price: 1235000, logo: "img/garuda.png" },
+    { key: "lion", fn: "JT", name: "Lion Air", tag: "We make people fly", dep: 570, mins: 140, price: 1150000, logo: "img/lion.png" },
+    { key: "batik", fn: "ID", name: "Batik Air", tag: "Fly with Style", dep: 680, mins: 145, price: 1180000, logo: "img/batik.png" }
 ];
 
 const POPULAR_ROUTES = [
@@ -154,6 +154,7 @@ function renderDeals() {
         const mins = Math.round(a.mins * (0.6 + 0.4 * factor));
         return {
             ...a, from, to, date, mins, pax,
+            isoDate: $("#dep").value,
             arr: a.dep + mins,
             total: Math.round(a.price * factor * pax / 5000) * 5000
         };
@@ -226,15 +227,31 @@ function confirmBook(form, d) {
     const chars = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
     const code = Array.from({ length: 6 }, () => chars[Math.floor(Math.random() * chars.length)]).join("");
 
+    const [y, mo, dd] = d.isoDate.split("-").map(Number);
+    const departAt = new Date(y, mo - 1, dd, 0, d.dep);
+    const arriveAt = new Date(y, mo - 1, dd, 0, d.arr);
+    const name = form.elements.name.value.trim();
+    const hash = [...(code + d.key)].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
+
     const list = loadBookings();
     list.unshift({
         code,
-        name: form.elements.name.value.trim(),
+        status: "paid", // demo: belum ada langkah pembayaran, jadi langsung lunas
+        airline: d.key,
+        flightNo: `${d.fn} ${100 + (hash % 900)}`,
+        cls: "Ekonomi",
+        from: { code: d.from, city: CITY[d.from][0] },
+        to: { code: d.to, city: CITY[d.to][0] },
+        depart: departAt.toISOString(),
+        arrive: arriveAt.toISOString(),
+        // penumpang pertama memakai nama dari form, sisanya diberi nama sementara
+        passengers: Array.from({ length: d.pax }, (_, i) => ({
+            name: i === 0 ? name : `Penumpang ${i + 1}`,
+            type: "Dewasa", seat: null, checkedIn: false
+        })),
         email: form.elements.email.value.trim(),
-        from: d.from, to: d.to,
-        date: d.date, time: hm(d.dep),
-        airline: d.name, pax: d.pax, total: d.total,
-        status: "Confirmed"
+        total: d.total,
+        createdAt: Date.now()
     });
     saveBookings(list);
 
@@ -246,30 +263,12 @@ function confirmBook(form, d) {
             <div class="code">${code}</div>
             <p>${d.from} → ${d.to}<br>${d.date} | ${hm(d.dep)}</p>
             <p class="muted">Your booking has been saved successfully.</p>
-            ${closeBtn("Done", "go")}
+            <div class="acts">
+                <button type="button" class="ghost" data-close>Done</button>
+                <a class="go" href="booking.html" style="text-decoration:none;display:inline-flex;align-items:center">View My Booking</a>
+            </div>
         </div>`);
     selectedDeal = null;
-}
-
-function openBookings() {
-    const list = loadBookings();
-    const body = list.length
-        ? list.map(b => `
-            <div class="sum">
-                <span class="code sm">${esc(b.code)}</span><br><br>
-                <b>${esc(b.from)} → ${esc(b.to)}</b><br>
-                Passenger: ${esc(b.name)}<br>
-                Airline: ${esc(b.airline)}<br>
-                Date: ${esc(b.date)}<br>
-                Time: ${esc(b.time)}<br>
-                Passengers: ${b.pax}<br>
-                Total: <b class="price">${rp(b.total)}</b><br>
-                Status: <b>${esc(b.status || "Confirmed")}</b>
-            </div>`).join("")
-        : `<p class="muted">No bookings yet. Pick a flight in Best Deals to get started.</p>`;
-
-    show(`<h2>My Booking</h2>${body}${closeBtn("Close")}`);
-    dlg.showModal();
 }
 
 // ---------- Auth & Navigasi ----------
@@ -285,9 +284,9 @@ function renderAuth() {
 }
 
 const NAV = {
-    booking: openBookings,
+    booking: () => (window.location.href = "booking.html"),
     home: () => window.scrollTo({ top: 0, behavior: "smooth" }),
-    checkin: () => toast("Check-in feature coming soon!"),
+    checkin: () => (window.location.href = "checkin.html"),
     help: () => (window.location.href = "help_page.html"),
     hotels: () => toast("Hotel booking coming soon!"),
     explore: () => toast("Explore destinations coming soon!"),
@@ -372,7 +371,7 @@ $$(".side nav a").forEach(link =>
 // ---------- Init ----------
 renderAuth();
 
-// Tautan dari sidebar halaman profil: index.html?page=booking|checkin|help
+// Tautan lama: index.html?page=booking|checkin|help tetap diarahkan ke halaman yang benar
 const startPage = new URLSearchParams(location.search).get("page");
 if (["booking", "checkin", "help"].includes(startPage)) NAV[startPage]();
 

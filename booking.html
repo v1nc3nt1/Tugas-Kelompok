@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Lihat semua pemesanan tiket SkyFly: akan datang, selesai, dan dibatalkan.">
+    <title>My Booking | SkyFly</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="layout.css">
+    <link rel="stylesheet" href="booking_checkin.css">
+    <script src="auth.js"></script>
+</head>
+<body data-page="booking">
+<div class="app">
+
+    <aside class="side">
+        <div class="logo">
+            <svg class="i plane" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M2 14l20-9-6 16-4-6-6-1z"/>
+            </svg>
+            SkyFly
+        </div>
+
+        <nav aria-label="Navigasi utama">
+            <a href="index.html">
+                <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/></svg>
+                Home
+            </a>
+            <a href="booking.html" class="on" aria-current="page">
+                <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M9 5v14"/></svg>
+                My Booking
+            </a>
+            <a href="checkin.html">
+                <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg>
+                Check-in
+            </a>
+            <a href="profil.html">
+                <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>
+                Profile
+            </a>
+            <a href="help_page.html">
+                <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17h.01"/></svg>
+                Help
+            </a>
+        </nav>
+
+        <div class="promo">
+            <div class="promo-icon" aria-hidden="true">&#9992;</div>
+            <h3>Travel More,<br>Pay Less!</h3>
+            <p>Get exclusive deals only here.</p>
+            <a href="index.html#deals" class="pill">Explore Deals &rarr;</a>
+        </div>
+
+        <div class="bali">
+            <span>Discover<br>Bali</span>
+            <span class="bali-arrow" aria-hidden="true">&rarr;</span>
+        </div>
+    </aside>
+
+    <main>
+        <div class="bk-page">
+            <div class="bk-topbar">
+                <nav class="bk-breadcrumb" aria-label="Breadcrumb">
+                    <a href="index.html">Beranda</a>
+                    <span aria-hidden="true">/</span>
+                    <span>My Booking</span>
+                </nav>
+                <div class="user">
+                    <a href="LoginPageSkyfly.html" class="signin" id="bkSignin">Sign In</a>
+                    <a href="profil.html" class="user-chip" id="bkUserChip" hidden>
+                        <span class="avatar" id="bkAvatar">U</span>
+                        <span id="bkUserName"></span>
+                    </a>
+                </div>
+            </div>
+
+            <header class="bk-head">
+                <div>
+                    <h1>My Booking</h1>
+                    <p>Pantau pemesanan, lihat e-tiket, dan lakukan check-in dari satu tempat.</p>
+                </div>
+                <form class="bk-search" id="bkSearchForm" role="search">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                    <input type="search" id="bkSearch" placeholder="Cari kode booking atau kota" aria-label="Cari booking" autocomplete="off">
+                </form>
+            </header>
+
+            <div class="bk-tabs" role="tablist" aria-label="Status pemesanan">
+                <button type="button" class="bk-tab on" role="tab" aria-selected="true" data-tab="upcoming">Akan datang <span class="bk-count">0</span></button>
+                <button type="button" class="bk-tab" role="tab" aria-selected="false" data-tab="done">Selesai <span class="bk-count">0</span></button>
+                <button type="button" class="bk-tab" role="tab" aria-selected="false" data-tab="cancelled">Dibatalkan <span class="bk-count">0</span></button>
+            </div>
+
+            <section class="bk-list" id="bkList" aria-live="polite"></section>
+        </div>
+    </main>
+</div>
+
+<dialog id="bkDlg" class="bk-dialog" aria-label="Detail e-tiket">
+    <div class="bk-dlg-head">
+        <h2>E-tiket</h2>
+        <button type="button" class="bk-dlg-close" data-close aria-label="Tutup">&times;</button>
+    </div>
+    <div id="bkDlgBody"></div>
+</dialog>
+
+<dialog id="bkCancelDlg" class="bk-dialog small" aria-label="Batalkan booking">
+    <div class="bk-dlg-head">
+        <h2>Batalkan pemesanan?</h2>
+        <button type="button" class="bk-dlg-close" data-close aria-label="Tutup">&times;</button>
+    </div>
+    <p id="bkCancelText" class="bk-dlg-text"></p>
+    <div class="bk-dlg-actions">
+        <button type="button" class="bk-btn ghost" data-close>Kembali</button>
+        <button type="button" class="bk-btn danger solid" id="bkCancelYes">Ya, batalkan</button>
+    </div>
+</dialog>
+
+<div id="bkToast" class="bk-toast" role="status" aria-live="polite" hidden></div>
+
+<script src="booking_checkin.js"></script>
+</body>
+</html>
