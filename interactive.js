@@ -10,20 +10,14 @@ const CITY = { // kode: [nama, faktor harga, foto]
 };
 
 const AIRLINES = [
-    { key: "garuda", fn: "GA", name: "Garuda Indonesia", tag: "The Airline of Indonesia", dep: 480, mins: 135, price: 1235000, logo: "img/garuda.png" },
-    { key: "lion", fn: "JT", name: "Lion Air", tag: "We make people fly", dep: 570, mins: 140, price: 1150000, logo: "img/lion.png" },
-    { key: "batik", fn: "ID", name: "Batik Air", tag: "Fly with Style", dep: 680, mins: 145, price: 1180000, logo: "img/batik.png" }
+    { name: "Garuda Indonesia", tag: "The Airline of Indonesia", dep: 480, mins: 135, price: 1235000, logo: "img/garuda.png" },
+    { name: "Lion Air", tag: "We make people fly", dep: 570, mins: 140, price: 1150000, logo: "img/lion.png" },
+    { name: "Batik Air", tag: "Fly with Style", dep: 680, mins: 145, price: 1180000, logo: "img/batik.png" }
 ];
 
 const POPULAR_ROUTES = [
-    ["CGK", "DPS", "1.2M"],
-    ["CGK", "SUB", "850K"],
-    ["CGK", "YIA", "720K"],
-    ["SUB", "DPS", "650K"],
-    ["KNO", "CGK", "1.3M"],
-    ["UPG", "SUB", "1.1M"],
-    ["DPS", "YIA", "800K"],
-    ["KNO", "UPG", "1.5M"]
+    ["CGK", "DPS"], ["CGK", "SUB"], ["CGK", "YIA"], ["SUB", "DPS"],
+    ["KNO", "CGK"], ["UPG", "SUB"], ["DPS", "YIA"], ["KNO", "UPG"]
 ];
 
 // ---------- Helper ----------
@@ -37,63 +31,30 @@ const day = v => {
     const [y, m, d] = v.split("-").map(Number);
     return new Date(y, m - 1, d).toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" });
 };
-const esc = v => String(v).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+const esc = v => String(v).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
 // ---------- State & Storage ----------
 const KEY = "skyfly.bookings";
 const dlg = $("#dlg");
 let trip = "round", deals = [], selectedDeal = null, toastTimer;
 
-const loadBookings = () => {
-    try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch { return []; }
-};
-const saveBookings = list => {
-    try { localStorage.setItem(KEY, JSON.stringify(list)); } catch { toast("Unable to save booking."); }
-};
+const loadBookings = () => { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch { return []; } };
+const saveBookings = list => { try { localStorage.setItem(KEY, JSON.stringify(list)); } catch { toast("Unable to save booking."); } };
 
-function toast(message) {
+function toast(msg) {
     const el = $("#toast");
-    el.textContent = message;
+    el.textContent = msg;
     el.hidden = false;
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => (el.hidden = true), 2600);
 }
 
 const show = html => ($("#dlg-body").innerHTML = html);
-const closeBtn = (label, cls = "ghost") =>
-    `<div class="acts"><button type="button" class="${cls}" data-close>${label}</button></div>`;
+const closeBtn = (label, cls = "ghost") => `<div class="acts"><button type="button" class="${cls}" data-close>${label}</button></div>`;
 
-// ---------- Setup ----------
-function setup() {
-    const cities = Object.entries(CITY)
-        .map(([code, [name]]) => `<option value="${code}">${name} (${code})</option>`)
-        .join("");
-    $("#from").innerHTML = $("#to").innerHTML = cities;
-    $("#from").value = "CGK";
-    $("#to").value = "DPS";
-
-    $("#pax").innerHTML = [1, 2, 3, 4, 5]
-        .map(n => `<option value="${n}">${n} Adult${n > 1 ? "s" : ""}</option>`)
-        .join("");
-
-    const addDays = n => {
-        const d = new Date();
-        d.setDate(d.getDate() + n);
-        return iso(d);
-    };
-    $("#dep").min = addDays(0);
-    $("#dep").value = addDays(1);
-    $("#ret").min = addDays(1);
-    $("#ret").value = addDays(5);
-
-    initPopularRoutes();
-    renderDeals();
-}
-
-// ---------- Popular Routes & Slide ----------
+// ---------- Setup & Popular Routes ----------
 function slideRouteCard(card, code) {
-    const bg = card.querySelector(".route-bg");
-    const city = CITY[code];
+    const bg = card.querySelector(".route-bg"), city = CITY[code];
     if (!bg || !city) return;
 
     const nextImg = `url('${city[2]}')`;
@@ -143,21 +104,32 @@ function initPopularRoutes() {
     });
 }
 
+function setup() {
+    const cities = Object.entries(CITY).map(([c, [name]]) => `<option value="${c}">${name} (${c})</option>`).join("");
+    $("#from").innerHTML = $("#to").innerHTML = cities;
+    $("#from").value = "CGK";
+    $("#to").value = "DPS";
+
+    $("#pax").innerHTML = [1, 2, 3, 4, 5].map(n => `<option value="${n}">${n} Adult${n > 1 ? "s" : ""}</option>`).join("");
+
+    const addDays = n => { const d = new Date(); d.setDate(d.getDate() + n); return iso(d); };
+    $("#dep").min = addDays(0);
+    $("#dep").value = addDays(1);
+    $("#ret").min = addDays(1);
+    $("#ret").value = addDays(5);
+
+    initPopularRoutes();
+    renderDeals();
+}
+
 // ---------- Deals & Search ----------
 function renderDeals() {
-    const from = $("#from").value, to = $("#to").value;
-    const pax = Number($("#pax").value);
-    const date = day($("#dep").value);
+    const from = $("#from").value, to = $("#to").value, pax = Number($("#pax").value), date = day($("#dep").value);
     const factor = (CITY[from][1] + CITY[to][1]) / 2;
 
     deals = AIRLINES.map(a => {
         const mins = Math.round(a.mins * (0.6 + 0.4 * factor));
-        return {
-            ...a, from, to, date, mins, pax,
-            isoDate: $("#dep").value,
-            arr: a.dep + mins,
-            total: Math.round(a.price * factor * pax / 5000) * 5000
-        };
+        return { ...a, from, to, date, mins, pax, arr: a.dep + mins, total: Math.round(a.price * factor * pax / 5000) * 5000 };
     });
 
     $("#deal-list").innerHTML = deals.map((d, i) => `
@@ -177,14 +149,14 @@ function renderDeals() {
 
 function searchFlights() {
     const dep = $("#dep"), ret = $("#ret"), msg = $("#msg");
-    const error = [
+    const err = [
         [$("#from").value === $("#to").value, "Kota asal dan tujuan tidak boleh sama."],
         [!dep.value || dep.value < dep.min, "Pilih tanggal keberangkatan yang valid."],
         [trip === "round" && (!ret.value || ret.value < dep.value), "Tanggal kembali harus setelah tanggal berangkat."]
     ].find(([bad]) => bad);
 
-    if (error) {
-        msg.textContent = error[1];
+    if (err) {
+        msg.textContent = err[1];
         msg.hidden = false;
         return;
     }
@@ -208,12 +180,8 @@ function openBook(d) {
             <b class="price">${rp(d.total)}</b>
         </div>
         <form id="bk">
-            <label>Passenger Name
-                <input name="name" type="text" required minlength="3" placeholder="As written on ID">
-            </label>
-            <label>Email Address
-                <input name="email" type="email" required placeholder="example@email.com">
-            </label>
+            <label>Passenger Name<input name="name" type="text" required minlength="3" placeholder="As written on ID"></label>
+            <label>Email Address<input name="email" type="email" required placeholder="example@email.com"></label>
             <div class="acts">
                 <button type="button" class="ghost" data-close>Cancel</button>
                 <button class="go" type="submit">Confirm Booking</button>
@@ -227,31 +195,13 @@ function confirmBook(form, d) {
     const chars = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
     const code = Array.from({ length: 6 }, () => chars[Math.floor(Math.random() * chars.length)]).join("");
 
-    const [y, mo, dd] = d.isoDate.split("-").map(Number);
-    const departAt = new Date(y, mo - 1, dd, 0, d.dep);
-    const arriveAt = new Date(y, mo - 1, dd, 0, d.arr);
-    const name = form.elements.name.value.trim();
-    const hash = [...(code + d.key)].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
-
     const list = loadBookings();
     list.unshift({
         code,
-        status: "paid", // demo: belum ada langkah pembayaran, jadi langsung lunas
-        airline: d.key,
-        flightNo: `${d.fn} ${100 + (hash % 900)}`,
-        cls: "Ekonomi",
-        from: { code: d.from, city: CITY[d.from][0] },
-        to: { code: d.to, city: CITY[d.to][0] },
-        depart: departAt.toISOString(),
-        arrive: arriveAt.toISOString(),
-        // penumpang pertama memakai nama dari form, sisanya diberi nama sementara
-        passengers: Array.from({ length: d.pax }, (_, i) => ({
-            name: i === 0 ? name : `Penumpang ${i + 1}`,
-            type: "Dewasa", seat: null, checkedIn: false
-        })),
+        name: form.elements.name.value.trim(),
         email: form.elements.email.value.trim(),
-        total: d.total,
-        createdAt: Date.now()
+        from: d.from, to: d.to, date: d.date, time: hm(d.dep),
+        airline: d.name, pax: d.pax, total: d.total, status: "Confirmed"
     });
     saveBookings(list);
 
@@ -263,12 +213,27 @@ function confirmBook(form, d) {
             <div class="code">${code}</div>
             <p>${d.from} → ${d.to}<br>${d.date} | ${hm(d.dep)}</p>
             <p class="muted">Your booking has been saved successfully.</p>
-            <div class="acts">
-                <button type="button" class="ghost" data-close>Done</button>
-                <a class="go" href="booking.html" style="text-decoration:none;display:inline-flex;align-items:center">View My Booking</a>
-            </div>
+            ${closeBtn("Done", "go")}
         </div>`);
     selectedDeal = null;
+}
+
+function openBookings() {
+    const list = loadBookings();
+    const body = list.length
+        ? list.map(b => `
+            <div class="sum">
+                <span class="code sm">${esc(b.code)}</span><br><br>
+                <b>${esc(b.from)} → ${esc(b.to)}</b><br>
+                Passenger: ${esc(b.name)}<br>Airline: ${esc(b.airline)}<br>
+                Date: ${esc(b.date)}<br>Time: ${esc(b.time)}<br>
+                Passengers: ${b.pax}<br>Total: <b class="price">${rp(b.total)}</b><br>
+                Status: <b>${esc(b.status || "Confirmed")}</b>
+            </div>`).join("")
+        : `<p class="muted">No bookings yet. Pick a flight in Best Deals to get started.</p>`;
+
+    show(`<h2>My Booking</h2>${body}${closeBtn("Close")}`);
+    dlg.showModal();
 }
 
 // ---------- Auth & Navigasi ----------
@@ -284,19 +249,14 @@ function renderAuth() {
 }
 
 const NAV = {
-    booking: () => (window.location.href = "booking.html"),
+    booking: openBookings,
     home: () => window.scrollTo({ top: 0, behavior: "smooth" }),
-    checkin: () => (window.location.href = "checkin.html"),
-    help: () => (window.location.href = "help_page.html"),
+    checkin: () => toast("Check-in feature coming soon!"),
+    help: () => toast("SkyFly Help Center coming soon!"),
     hotels: () => toast("Hotel booking coming soon!"),
     explore: () => toast("Explore destinations coming soon!"),
-    // Profil butuh akun: pengunjung yang belum login diarahkan ke halaman login
     profile: () => (window.location.href = Auth.get() ? "profil.html" : "LoginPageSkyfly.html"),
-    logout: () => {
-        Auth.logout();
-        renderAuth();
-        toast("Anda sudah keluar.");
-    }
+    logout: () => { Auth.logout(); renderAuth(); toast("Anda sudah keluar."); }
 };
 
 // ---------- Event Listeners ----------
@@ -314,25 +274,20 @@ $("#ret").addEventListener("change", () => {
     }
 });
 
-$$(".tab").forEach(btn =>
-    btn.addEventListener("click", () => {
-        if (btn.dataset.trip === "multi") return toast("Multi-City feature coming soon!");
-        trip = btn.dataset.trip;
-        $$(".tab").forEach(t => t.classList.toggle("on", t === btn));
-        $("#ret-box").hidden = trip === "oneway";
-        $("#ret").required = trip === "round";
-    })
-);
+$$(".tab").forEach(btn => btn.addEventListener("click", () => {
+    if (btn.dataset.trip === "multi") return toast("Multi-City feature coming soon!");
+    trip = btn.dataset.trip;
+    $$(".tab").forEach(t => t.classList.toggle("on", t === btn));
+    $("#ret-box").hidden = trip === "oneway";
+    $("#ret").required = trip === "round";
+}));
 
 $("#swap").addEventListener("click", () => {
     [$("#from").value, $("#to").value] = [$("#to").value, $("#from").value];
     renderDeals();
 });
 
-$("#form").addEventListener("submit", e => {
-    e.preventDefault();
-    searchFlights();
-});
+$("#form").addEventListener("submit", e => { e.preventDefault(); searchFlights(); });
 
 $("#dlg-body").addEventListener("submit", e => {
     if (e.target.id !== "bk") return;
@@ -342,38 +297,24 @@ $("#dlg-body").addEventListener("submit", e => {
 
 document.addEventListener("click", e => {
     const t = e.target;
-    const book = t.closest(".book");
-    const route = t.closest(".route");
-    const nav = t.closest("[data-nav]");
-
+    const book = t.closest(".book"), route = t.closest(".route"), nav = t.closest("[data-nav]");
     if (book) return openBook(deals[Number(book.dataset.i)]);
     if (t.closest("[data-close]")) return dlg.close();
-
     if (route) {
         $("#from").value = route.dataset.from || "CGK";
         $("#to").value = route.dataset.to;
         return searchFlights();
     }
-
-    if (nav) {
-        e.preventDefault();
-        NAV[nav.dataset.nav]?.();
-    }
+    if (nav) { e.preventDefault(); NAV[nav.dataset.nav]?.(); }
 });
 
-$$(".side nav a").forEach(link =>
-    link.addEventListener("click", () => {
-        $$(".side nav a").forEach(a => a.classList.remove("on"));
-        link.classList.add("on");
-    })
-);
+$$(".side nav a").forEach(link => link.addEventListener("click", () => {
+    $$(".side nav a").forEach(a => a.classList.remove("on"));
+    link.classList.add("on");
+}));
 
 // ---------- Init ----------
 renderAuth();
-
-// Tautan lama: index.html?page=booking|checkin|help tetap diarahkan ke halaman yang benar
 const startPage = new URLSearchParams(location.search).get("page");
 if (["booking", "checkin", "help"].includes(startPage)) NAV[startPage]();
-
 setup();
-console.log("SkyFly initialized successfully!");
