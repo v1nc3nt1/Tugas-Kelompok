@@ -41,7 +41,7 @@ body {
     align-items: center;
     background-image: 
         linear-gradient(135deg, rgba(15, 23, 42, 0.72) 0%, rgba(2, 44, 84, 0.65) 100%),
-        url('SKYFLY background loginpage.jpg');
+        url(img/SKYFLY\ background\ loginpage.jpg);
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
