@@ -216,6 +216,7 @@
     const listEl = $("#hlpFaqList");
     const emptyEl = $("#hlpEmpty");
     const statusEl = $("#hlpSearchStatus");
+    if (!listEl || !emptyEl || !statusEl) return;
     const filtered = FAQS.filter(matchesFaq);
 
     if (searchQuery.trim()) {
@@ -286,7 +287,7 @@
     renderFaqs();
 
     if (scrollToFaq) {
-      $("#hlpFaqSection").scrollIntoView({ behavior: "smooth", block: "start" });
+      $("#hlpFaqSection")?.scrollIntoView({ behavior: "smooth", block: "start" });
     }
   }
 
@@ -314,17 +315,17 @@
     });
   });
 
-  $("#hlpCategoryTabs").addEventListener("click", e => {
+  $("#hlpCategoryTabs")?.addEventListener("click", e => {
     const tab = e.target.closest(".hlp-tab");
     if (!tab) return;
     setFilter({ category: tab.dataset.cat });
   });
 
-  $("#hlpResetFilter").addEventListener("click", () => {
+  $("#hlpResetFilter")?.addEventListener("click", () => {
     setFilter({ category: "all", query: "" });
   });
 
-  $("#hlpFaqList").addEventListener("click", e => {
+  $("#hlpFaqList")?.addEventListener("click", e => {
     const voteBtn = e.target.closest(".hlp-fb-btn");
     if (voteBtn) {
       const id = voteBtn.dataset.id;
