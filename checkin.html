@@ -1,159 +1,167 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Check-in online SkyFly: pilih kursi dan dapatkan boarding pass.">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Check-in online SkyFly: pilih kursi dan dapatkan boarding pass." />
     <title>Check-in Online | SkyFly</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="layout.css">
-    <link rel="stylesheet" href="booking_checkin.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="layout.css" />
+    <link rel="stylesheet" href="booking_checkin.css" />
     <script src="auth.js"></script>
-</head>
-<body data-page="checkin">
-<div class="app">
-
-    <aside class="side">
+  </head>
+  <body data-page="checkin">
+    <div class="app">
+      <aside class="side">
         <div class="logo">
-            <svg class="i plane" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M2 14l20-9-6 16-4-6-6-1z"/>
-            </svg>
-            SkyFly
+          <img src="img/logo.png" alt="SkyFly" class="logo-img" />
         </div>
 
         <nav aria-label="Navigasi utama">
-            <a href="index.html">
-                <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/></svg>
-                Home
-            </a>
-            <a href="booking.html">
-                <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M9 5v14"/></svg>
-                My Booking
-            </a>
-            <a href="checkin.html" class="on" aria-current="page">
-                <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg>
-                Check-in
-            </a>
-            <a href="profil.html">
-                <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>
-                Profile
-            </a>
-            <a href="help_page.html">
-                <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17h.01"/></svg>
-                Help
-            </a>
+          <a href="index.html">
+            <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z" /></svg>
+            Home
+          </a>
+          <a href="booking.html">
+            <svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="3" y="5" width="18" height="14" rx="3" />
+              <path d="M9 5v14" />
+            </svg>
+            My Booking
+          </a>
+          <a href="checkin.html" class="on" aria-current="page">
+            <svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M8 12l3 3 5-6" />
+            </svg>
+            Check-in
+          </a>
+          <a href="profil.html">
+            <svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="8" r="4" />
+              <path d="M4 21c0-4 4-6 8-6s8 2 8 6" />
+            </svg>
+            Profile
+          </a>
+          <a href="help_page.html">
+            <svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17h.01" />
+            </svg>
+            Help
+          </a>
         </nav>
 
         <div class="promo">
-            <div class="promo-icon" aria-hidden="true">&#9992;</div>
-            <h3>Travel More,<br>Pay Less!</h3>
-            <p>Get exclusive deals only here.</p>
-            <a href="index.html#deals" class="pill">Explore Deals &rarr;</a>
+          <div class="promo-icon" aria-hidden="true">&#9992;</div>
+          <h3>Travel More,<br />Pay Less!</h3>
+          <p>Get exclusive deals only here.</p>
+          <a href="index.html#deals" class="pill">Explore Deals &rarr;</a>
         </div>
 
         <div class="bali">
-            <span>Discover<br>Bali</span>
-            <span class="bali-arrow" aria-hidden="true">&rarr;</span>
+          <span>Discover<br />Bali</span>
+          <span class="bali-arrow" aria-hidden="true">&rarr;</span>
         </div>
-    </aside>
+      </aside>
 
-    <main>
+      <main>
         <div class="bk-page">
-            <div class="bk-topbar">
-                <nav class="bk-breadcrumb" aria-label="Breadcrumb">
-                    <a href="index.html">Beranda</a>
-                    <span aria-hidden="true">/</span>
-                    <span>Check-in Online</span>
-                </nav>
-                <div class="user">
-                    <a href="LoginPageSkyfly.html" class="signin" id="bkSignin">Sign In</a>
-                    <a href="profil.html" class="user-chip" id="bkUserChip" hidden>
-                        <span class="avatar" id="bkAvatar">U</span>
-                        <span id="bkUserName"></span>
-                    </a>
-                </div>
+          <div class="bk-topbar">
+            <nav class="bk-breadcrumb" aria-label="Breadcrumb">
+              <a href="index.html">Beranda</a>
+              <span aria-hidden="true">/</span>
+              <span>Check-in Online</span>
+            </nav>
+            <div class="user">
+              <a href="LoginPageSkyfly.html" class="signin" id="bkSignin">Sign In</a>
+              <a href="profil.html" class="user-chip" id="bkUserChip" hidden>
+                <span class="avatar" id="bkAvatar">U</span>
+                <span id="bkUserName"></span>
+              </a>
             </div>
+          </div>
 
-            <header class="bk-head">
-                <div>
-                    <h1>Check-in Online</h1>
-                    <p>Masukkan kode booking, pilih kursi, lalu simpan boarding pass Anda.</p>
-                </div>
-            </header>
+          <header class="bk-head">
+            <div>
+              <h1>Check-in Online</h1>
+              <p>Masukkan kode booking, pilih kursi, lalu simpan boarding pass Anda.</p>
+            </div>
+          </header>
 
-            <ol class="bk-steps" aria-label="Langkah check-in">
-                <li class="bk-step on" data-step="1"><span class="n">1</span>Cari booking</li>
-                <li class="bk-step" data-step="2"><span class="n">2</span>Pilih kursi</li>
-                <li class="bk-step" data-step="3"><span class="n">3</span>Boarding pass</li>
-            </ol>
+          <ol class="bk-steps" aria-label="Langkah check-in">
+            <li class="bk-step on" data-step="1"><span class="n">1</span>Cari booking</li>
+            <li class="bk-step" data-step="2"><span class="n">2</span>Pilih kursi</li>
+            <li class="bk-step" data-step="3"><span class="n">3</span>Boarding pass</li>
+          </ol>
 
-            <!-- LANGKAH 1 -->
-            <section id="ciStep1" class="bk-panel narrow" aria-labelledby="ciT1">
-                <h2 id="ciT1">Temukan pemesanan Anda</h2>
-                <p class="bk-sub">Check-in online dibuka 24 sampai 48 jam sebelum berangkat, tergantung maskapai. Lihat jadwalnya di <a href="help_page.html#hlpAirlines">Pusat Bantuan</a>.</p>
+          <!-- LANGKAH 1 -->
+          <section id="ciStep1" class="bk-panel narrow" aria-labelledby="ciT1">
+            <h2 id="ciT1">Temukan pemesanan Anda</h2>
+            <p class="bk-sub">Check-in online dibuka 24 sampai 48 jam sebelum berangkat, tergantung maskapai. Lihat jadwalnya di <a href="help_page.html#hlpAirlines">Pusat Bantuan</a>.</p>
 
-                <div id="ciAlert" class="bk-alert" role="alert" hidden></div>
+            <div id="ciAlert" class="bk-alert" role="alert" hidden></div>
 
-                <form id="ciForm" novalidate>
-                    <div class="bk-field">
-                        <label for="ciCode">Kode booking</label>
-                        <input type="text" id="ciCode" maxlength="6" placeholder="Contoh: K8P2M9" autocomplete="off" required>
-                        <small class="bk-error" id="ciCodeErr"></small>
-                    </div>
-                    <div class="bk-field">
-                        <label for="ciName">Nama belakang penumpang</label>
-                        <input type="text" id="ciName" placeholder="Sesuai identitas, contoh: Pratama" autocomplete="family-name" required>
-                        <small class="bk-error" id="ciNameErr"></small>
-                    </div>
-                    <button type="submit" class="bk-btn primary wide">Lanjut pilih kursi</button>
-                </form>
-            </section>
+            <form id="ciForm" novalidate>
+              <div class="bk-field">
+                <label for="ciCode">Kode booking</label>
+                <input type="text" id="ciCode" maxlength="6" placeholder="Contoh: K8P2M9" autocomplete="off" required />
+                <small class="bk-error" id="ciCodeErr"></small>
+              </div>
+              <div class="bk-field">
+                <label for="ciName">Nama belakang penumpang</label>
+                <input type="text" id="ciName" placeholder="Sesuai identitas, contoh: Pratama" autocomplete="family-name" required />
+                <small class="bk-error" id="ciNameErr"></small>
+              </div>
+              <button type="submit" class="bk-btn primary wide">Lanjut pilih kursi</button>
+            </form>
+          </section>
 
-            <!-- LANGKAH 2 -->
-            <section id="ciStep2" class="bk-seat-layout" hidden aria-labelledby="ciT2">
-                <div class="bk-panel">
-                    <h2 id="ciT2">Pilih kursi</h2>
-                    <div id="ciSummary" class="bk-summary"></div>
-                    <div id="ciPax" class="bk-paxlist"></div>
-                    <p id="ciHint" class="bk-sub" aria-live="polite"></p>
-                    <ul class="bk-legend" aria-label="Keterangan kursi">
-                        <li><span class="bk-seat sample"></span>Tersedia</li>
-                        <li><span class="bk-seat sample mine"></span>Pilihan Anda</li>
-                        <li><span class="bk-seat sample taken"></span>Terisi</li>
-                    </ul>
-                    <div class="bk-actions stack">
-                        <button type="button" class="bk-btn primary wide" id="ciConfirm" disabled>Konfirmasi check-in</button>
-                        <button type="button" class="bk-btn ghost wide" id="ciBack">Kembali</button>
-                    </div>
-                </div>
-                <div class="bk-panel bk-cabin">
-                    <div class="bk-cabin-nose" aria-hidden="true">Depan pesawat</div>
-                    <div id="ciSeatMap" class="bk-seatmap"></div>
-                    <p class="bk-sub center">Baris 9 dan 10 adalah baris pintu darurat.</p>
-                </div>
-            </section>
+          <!-- LANGKAH 2 -->
+          <section id="ciStep2" class="bk-seat-layout" hidden aria-labelledby="ciT2">
+            <div class="bk-panel">
+              <h2 id="ciT2">Pilih kursi</h2>
+              <div id="ciSummary" class="bk-summary"></div>
+              <div id="ciPax" class="bk-paxlist"></div>
+              <p id="ciHint" class="bk-sub" aria-live="polite"></p>
+              <ul class="bk-legend" aria-label="Keterangan kursi">
+                <li><span class="bk-seat sample"></span>Tersedia</li>
+                <li><span class="bk-seat sample mine"></span>Pilihan Anda</li>
+                <li><span class="bk-seat sample taken"></span>Terisi</li>
+              </ul>
+              <div class="bk-actions stack">
+                <button type="button" class="bk-btn primary wide" id="ciConfirm" disabled>Konfirmasi check-in</button>
+                <button type="button" class="bk-btn ghost wide" id="ciBack">Kembali</button>
+              </div>
+            </div>
+            <div class="bk-panel bk-cabin">
+              <div class="bk-cabin-nose" aria-hidden="true">Depan pesawat</div>
+              <div id="ciSeatMap" class="bk-seatmap"></div>
+              <p class="bk-sub center">Baris 9 dan 10 adalah baris pintu darurat.</p>
+            </div>
+          </section>
 
-            <!-- LANGKAH 3 -->
-            <section id="ciStep3" hidden aria-labelledby="ciPassTitle">
-                <div class="bk-panel done-head">
-                    <h2 id="ciPassTitle">Check-in berhasil</h2>
-                    <p class="bk-sub">Tunjukkan boarding pass ini di gerbang keberangkatan. Datang ke gate minimal 40 menit sebelum berangkat.</p>
-                    <div class="bk-actions">
-                        <button type="button" class="bk-btn primary" id="ciPrint">Cetak boarding pass</button>
-                        <button type="button" class="bk-btn ghost" id="ciAnother">Check-in booking lain</button>
-                        <a class="bk-btn ghost" href="booking.html">Kembali ke My Booking</a>
-                    </div>
-                </div>
-                <div id="ciPasses" class="bk-passes"></div>
-            </section>
+          <!-- LANGKAH 3 -->
+          <section id="ciStep3" hidden aria-labelledby="ciPassTitle">
+            <div class="bk-panel done-head">
+              <h2 id="ciPassTitle">Check-in berhasil</h2>
+              <p class="bk-sub">Tunjukkan boarding pass ini di gerbang keberangkatan. Datang ke gate minimal 40 menit sebelum berangkat.</p>
+              <div class="bk-actions">
+                <button type="button" class="bk-btn primary" id="ciPrint">Cetak boarding pass</button>
+                <button type="button" class="bk-btn ghost" id="ciAnother">Check-in booking lain</button>
+                <a class="bk-btn ghost" href="booking.html">Kembali ke My Booking</a>
+              </div>
+            </div>
+            <div id="ciPasses" class="bk-passes"></div>
+          </section>
         </div>
-    </main>
-</div>
+      </main>
+    </div>
 
-<div id="bkToast" class="bk-toast" role="status" aria-live="polite" hidden></div>
+    <div id="bkToast" class="bk-toast" role="status" aria-live="polite" hidden></div>
 
-<script src="booking_checkin.js"></script>
-</body>
+    <script src="booking_checkin.js"></script>
+  </body>
 </html>

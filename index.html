@@ -1,188 +1,188 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="SkyFly - Book affordable flight tickets and explore the world.">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="SkyFly - Book affordable flight tickets and explore the world." />
     <title>SkyFly - Book Flights</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="layout.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="layout.css" />
     <script src="auth.js"></script>
-</head>
-<body>
-
-<div class="app">
-
-    <aside class="side">
+  </head>
+  <body>
+    <div class="app">
+      <aside class="side">
         <div class="logo">
-            <svg class="i plane" viewBox="0 0 24 24">
-                <path d="M2 14l20-9-6 16-4-6-6-1z"/>
-            </svg>
-            SkyFly
+          <img src="img/logo.png" alt="SkyFly" class="logo-img" />
         </div>
 
         <nav>
-            <a href="#" class="on" data-nav="home">
-                <svg class="i" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/></svg>
-                Home
-            </a>
-            <a href="#" data-nav="booking">
-                <svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M9 5v14"/></svg>
-                My Booking
-            </a>
-            <a href="#" data-nav="checkin">
-                <svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg>
-                Check-in
-            </a>
-            <a href="profil.html" data-nav="profile">
-                <svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>
-                Profile
-            </a>
-            <a href="help_page.html" data-nav="help">
-                <svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17h.01"/></svg>
-                Help
-            </a>
-            <a href="#" data-nav="logout" hidden>
-                <svg class="i" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>
-                Logout
-            </a>
+          <a href="#" class="on" data-nav="home">
+            <svg class="i" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z" /></svg>
+            Home
+          </a>
+          <a href="#" data-nav="booking">
+            <svg class="i" viewBox="0 0 24 24">
+              <rect x="3" y="5" width="18" height="14" rx="3" />
+              <path d="M9 5v14" />
+            </svg>
+            My Booking
+          </a>
+          <a href="#" data-nav="checkin">
+            <svg class="i" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M8 12l3 3 5-6" />
+            </svg>
+            Check-in
+          </a>
+          <a href="profil.html" data-nav="profile">
+            <svg class="i" viewBox="0 0 24 24">
+              <circle cx="12" cy="8" r="4" />
+              <path d="M4 21c0-4 4-6 8-6s8 2 8 6" />
+            </svg>
+            Profile
+          </a>
+          <a href="help_page.html" data-nav="help">
+            <svg class="i" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17h.01" />
+            </svg>
+            Help
+          </a>
+          <a href="#" data-nav="logout" hidden>
+            <svg class="i" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9" /></svg>
+            Logout
+          </a>
         </nav>
 
         <div class="promo">
-            <div class="promo-icon">✈</div>
-            <h3>Travel More,<br>Pay Less!</h3>
-            <p>Get exclusive deals only here.</p>
-            <a href="#deals" class="pill">Explore Deals →</a>
+          <div class="promo-icon">✈</div>
+          <h3>Travel More,<br />Pay Less!</h3>
+          <p>Get exclusive deals only here.</p>
+          <a href="#deals" class="pill">Explore Deals →</a>
         </div>
 
         <div class="bali">
-            <span>Discover<br>Bali</span>
+          <span>Discover<br />Bali</span>
         </div>
-    </aside>
+      </aside>
 
-    <main>
+      <main>
         <header class="hero">
-
-            <div class="top">
-                <span></span>
-                <div class="user">
-                    <a href="LoginPageSkyfly.html" class="signin" id="signin">Sign In</a>
-                    <a href="profil.html" class="user-chip" id="user-chip" hidden>
-                        <span class="avatar" id="avatar">U</span>
-                        <span id="user-name"></span>
-                    </a>
-                </div>
+          <div class="top">
+            <span></span>
+            <div class="user">
+              <a href="LoginPageSkyfly.html" class="signin" id="signin">Sign In</a>
+              <a href="profil.html" class="user-chip" id="user-chip" hidden>
+                <span class="avatar" id="avatar">U</span>
+                <span id="user-name"></span>
+              </a>
             </div>
+          </div>
 
-            <!-- VIDEO BACKGROUND -->
-            <video class="hero-video" autoplay muted loop playsinline preload="auto">
-                <source src="img/oneforall.mp4" type="video/mp4">
-            </video>
+          <!-- VIDEO BACKGROUND -->
+          <video class="hero-video" autoplay muted loop playsinline preload="auto">
+            <source src="img/oneforall.mp4" type="video/mp4" />
+          </video>
 
-
-            <h1>Your Next Journey<br>Starts Here</h1>
-            <p>Book affordable flight tickets and explore<br>the world with SkyFly.</p>
-
-            
+          <h1>Your Next Journey<br />Starts Here</h1>
+          <p>Book affordable flight tickets and explore<br />the world with SkyFly.</p>
         </header>
 
         <section class="search">
-            <div class="tabs">
-                <span class="badge">✈ Flight</span>
-                <button type="button" class="tab on" data-trip="round">Round Trip</button>
-                <button type="button" class="tab" data-trip="oneway">One Way</button>
-                <button type="button" class="tab" data-trip="multi">Multi-City</button>
+          <div class="tabs">
+            <span class="badge">✈ Flight</span>
+            <button type="button" class="tab on" data-trip="round">Round Trip</button>
+            <button type="button" class="tab" data-trip="oneway">One Way</button>
+            <button type="button" class="tab" data-trip="multi">Multi-City</button>
+          </div>
+
+          <form class="form" id="form">
+            <div class="field">
+              <label for="from">From</label>
+              <select id="from" required></select>
             </div>
 
-            <form class="form" id="form">
-                <div class="field">
-                    <label for="from">From</label>
-                    <select id="from" required></select>
-                </div>
+            <button type="button" class="swap" id="swap" aria-label="Swap cities">⇄</button>
 
-                <button type="button" class="swap" id="swap" aria-label="Swap cities">⇄</button>
+            <div class="field">
+              <label for="to">To</label>
+              <select id="to" required></select>
+            </div>
 
-                <div class="field">
-                    <label for="to">To</label>
-                    <select id="to" required></select>
-                </div>
+            <div class="field">
+              <label for="dep">Departure Date</label>
+              <input type="date" id="dep" required />
+            </div>
 
-                <div class="field">
-                    <label for="dep">Departure Date</label>
-                    <input type="date" id="dep" required>
-                </div>
+            <div class="field" id="ret-box">
+              <label for="ret">Return Date</label>
+              <input type="date" id="ret" />
+            </div>
 
-                <div class="field" id="ret-box">
-                    <label for="ret">Return Date</label>
-                    <input type="date" id="ret">
-                </div>
+            <div class="field">
+              <label for="pax">Passengers</label>
+              <select id="pax"></select>
+            </div>
 
-                <div class="field">
-                    <label for="pax">Passengers</label>
-                    <select id="pax"></select>
-                </div>
+            <button class="go" type="submit">Search Flights →</button>
+          </form>
 
-                <button class="go" type="submit">Search Flights →</button>
-            </form>
-
-            <p id="msg" class="msg" role="status" hidden></p>
+          <p id="msg" class="msg" role="status" hidden></p>
         </section>
 
         <section class="content">
-
-            <div class="routes-wrap">
-                <div class="head">
-                    <h2>Popular Routes</h2>
-                </div>
-
-                <div class="routes">
-                    <button class="route" data-from="CGK" data-to="DPS">
-                        <span class="route-bg"></span>
-                        <b>Jakarta → Bali</b>
-                    </button>
-
-                    <button class="route" data-from="CGK" data-to="SUB">
-                        <span class="route-bg"></span>
-                        <b>Jakarta → Surabaya</b>
-                    </button>
-
-                    <button class="route" data-from="CGK" data-to="YIA">
-                        <span class="route-bg"></span>
-                        <b>Jakarta → Yogyakarta</b>
-                    </button>
-
-                    <button class="route" data-from="KNO" data-to="UPG">
-                        <span class="route-bg"></span>
-                        <b>Medan → Makassar</b>
-                    </button>
-                </div>
+          <div class="routes-wrap">
+            <div class="head">
+              <h2>Popular Routes</h2>
             </div>
 
-            <aside class="fly">
-                <h2>Fly Easy<br>with SkyFly</h2>
-                <p>Fast booking,<br>secure payment,<br>and great support.</p>
-            </aside>
+            <div class="routes">
+              <button class="route" data-from="CGK" data-to="DPS">
+                <span class="route-bg"></span>
+                <b>Jakarta → Bali</b>
+              </button>
 
-            <div class="deals-wrap" id="deals">
-                <div class="head">
-                    <h2>Best Deals</h2>
-                </div>
-                <div id="deal-list"></div>
+              <button class="route" data-from="CGK" data-to="SUB">
+                <span class="route-bg"></span>
+                <b>Jakarta → Surabaya</b>
+              </button>
+
+              <button class="route" data-from="CGK" data-to="YIA">
+                <span class="route-bg"></span>
+                <b>Jakarta → Yogyakarta</b>
+              </button>
+
+              <button class="route" data-from="KNO" data-to="UPG">
+                <span class="route-bg"></span>
+                <b>Medan → Makassar</b>
+              </button>
             </div>
+          </div>
 
+          <aside class="fly">
+            <h2>Fly Easy<br />with SkyFly</h2>
+            <p>Fast booking,<br />secure payment,<br />and great support.</p>
+          </aside>
+
+          <div class="deals-wrap" id="deals">
+            <div class="head">
+              <h2>Best Deals</h2>
+            </div>
+            <div id="deal-list"></div>
+          </div>
         </section>
-    </main>
-</div>
+      </main>
+    </div>
 
-<dialog id="dlg">
-    <div id="dlg-body"></div>
-</dialog>
+    <dialog id="dlg">
+      <div id="dlg-body"></div>
+    </dialog>
 
-<div id="toast" class="toast" hidden></div>
+    <div id="toast" class="toast" hidden></div>
 
-<script src="interactive.js"></script>
-</body>
+    <script src="interactive.js"></script>
+  </body>
 </html>
